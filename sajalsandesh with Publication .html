@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सजल सन्देश: | Sajal Sandesh — Sanskrit Weekly</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   ROOT VARIABLES
+════════════════════════════════════════ */
+:root {
+  --red: #c0141c; --darkred: #7a0000; --green: #1a6b2e;
+  --black: #0d0d0d; --ink: #1c1c1c; --grey: #4a4a4a;
+  --border: #c0b8a8; --paper: #faf6ef; --cream: #f2ead8;
+  --gold: #b8860b; --live: #e00;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--paper); color:var(--ink); font-family:'Libre Baskerville',Georgia,serif; font-size:14px; line-height:1.6; }
+
+/* ════ ANIMATIONS ════ */
+@keyframes pulse   { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+@keyframes scroll  { to{transform:translateX(-100%)} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes flashBg { 0%,100%{background:transparent} 50%{background:rgba(192,20,28,.08)} }
+
+/* ════ META BAR ════ */
+.meta-bar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:4px 16px; background:var(--black); color:#bbb;
+  font-size:10px; letter-spacing:.06em;
+}
+.meta-bar a { color:#ffd700; text-decoration:none; }
+.rni { color:#ffd700; font-weight:bold; }
+.live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--live); margin-right:4px; animation:pulse 1.2s infinite; }
+#live-clock { color:#9fa; font-variant-numeric:tabular-nums; letter-spacing:.05em; }
+
+/* ════ TICKER ════ */
+.ticker-bar { background:var(--red); display:flex; align-items:center; overflow:hidden; height:30px; }
+.ticker-label { background:var(--darkred); padding:0 14px; font-size:10px; font-weight:bold; letter-spacing:.15em; text-transform:uppercase; white-space:nowrap; height:100%; display:flex; align-items:center; flex-shrink:0; font-family:'Tiro Devanagari Sanskrit',serif; color:#ffd; }
+.ticker-track { overflow:hidden; flex:1; }
+.ticker-inner { display:inline-block; animation:scroll 55s linear infinite; white-space:nowrap; font-size:12px; font-family:'Tiro Devanagari Sanskrit',serif; color:#fff; padding-left:100%; }
+.ticker-inner b { color:#ffd; margin:0 6px; }
+.ticker-inner span { margin:0 30px; }
+
+/* ════ MASTHEAD ════ */
+.masthead-wrap { border-top:4px solid var(--black); background:var(--paper); }
+.masthead-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:5px 16px; border-bottom:1px solid var(--border); font-size:10px; color:var(--grey); gap:10px; }
+.m-tagline { font-family:'Tiro Devanagari Sanskrit',serif; font-size:11px; color:var(--red); text-align:center; border:1px solid var(--red); padding:2px 10px; white-space:nowrap; }
+.m-right { text-align:right; font-family:'Tiro Devanagari Sanskrit',serif; font-size:10px; }
+.masthead-title { text-align:center; padding:8px 16px 4px; }
+.title-deva { font-family:'Tiro Devanagari Sanskrit',serif; font-size:clamp(3rem,8vw,5.5rem); font-weight:900; color:var(--black); line-height:1; display:block; }
+.title-roman { font-family:'Libre Baskerville',serif; font-size:clamp(.95rem,2.8vw,1.75rem); font-weight:700; color:var(--red); letter-spacing:.38em; text-transform:uppercase; display:block; margin-top:-2px; }
+.title-web { font-size:10px; color:var(--grey); border:1px solid var(--border); display:inline-block; padding:1px 10px; margin-top:3px; }
+.edition-bar { display:flex; justify-content:space-between; align-items:center; border-top:2px solid var(--black); border-bottom:2px solid var(--black); padding:4px 16px; font-size:10.5px; background:var(--cream); flex-wrap:wrap; gap:4px; }
+.pipe { color:var(--border); margin:0 6px; }
+.price { color:var(--red); font-weight:bold; }
+.refresh-stamp { font-size:10px; color:var(--green); font-weight:bold; display:flex; align-items:center; gap:4px; }
+
+/* ════ PUBLISH BANNER ════ */
+.pub-banner {
+  background: linear-gradient(135deg, var(--darkred) 0%, var(--red) 40%, #a01018 70%, var(--darkred) 100%);
+  padding:14px 18px; display:flex; align-items:center; justify-content:space-between;
+  border-bottom:3px solid var(--black); flex-wrap:wrap; gap:12px;
+  position:relative; overflow:hidden;
+}
+.pub-banner::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px);
+  pointer-events:none;
+}
+.pub-banner-txt { color:#fff; font-family:'Tiro Devanagari Sanskrit',serif; position:relative; }
+.pub-banner-txt strong { font-size:15px; display:block; margin-bottom:3px; letter-spacing:.03em; }
+.pub-banner-txt small { font-size:11px; opacity:.88; }
+.pub-now-btn {
+  background:#fff; color:var(--red); border:none;
+  padding:12px 30px; font-family:'Libre Baskerville',serif;
+  font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  cursor:pointer; display:flex; align-items:center; gap:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4); transition:all .2s;
+  position:relative; flex-shrink:0;
+}
+.pub-now-btn:hover { background:var(--black); color:#ffd700; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.5); }
+.pub-now-btn .cam { font-size:20px; }
+.pub-now-btn .arrow { font-size:18px; transition:transform .2s; }
+.pub-now-btn:hover .arrow { transform:translateX(4px); }
+
+/* ════ NAV ════ */
+.nav-strip { display:flex; flex-wrap:wrap; border-bottom:3px double var(--black); background:var(--black); }
+.nav-btn { background:transparent; border:none; border-right:1px solid #2a2a2a; color:#ccc; padding:7px 14px; cursor:pointer; font-family:'Tiro Devanagari Sanskrit',serif; font-size:11.5px; letter-spacing:.04em; transition:background .15s,color .15s; }
+.nav-btn:hover,.nav-btn.active { background:var(--red); color:#fff; }
+.nav-right { margin-left:auto; display:flex; }
+.rf-btn { background:#0f2a0f; color:#8fdf8f; border:none; border-left:1px solid #2a2a2a; padding:7px 14px; cursor:pointer; font-size:11px; display:flex; align-items:center; gap:5px; transition:all .2s; font-family:'Libre Baskerville',serif; }
+.rf-btn:hover { background:var(--green); color:#fff; }
+.rf-btn .rf-icon { display:inline-block; transition:transform .3s; }
+.rf-btn.spinning .rf-icon { animation:spin .5s linear; }
+
+/* ════ PAGE ════ */
+.page { max-width:1200px; margin:0 auto; padding:0 12px; }
+
+/* ════ TEASER ROW ════ */
+.teaser-row { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-bottom:2px solid var(--black); margin-top:8px; }
+.teaser-box { border-right:1px solid var(--border); padding:8px 12px; cursor:pointer; transition:background .15s; position:relative; overflow:hidden; }
+.teaser-box:last-child { border-right:none; }
+.teaser-box:hover { background:rgba(192,20,28,.05); }
+.tbox-thumb { width:100%; height:90px; object-fit:cover; margin-bottom:6px; border:1px solid var(--border); display:block; }
+.tbox-vid { width:100%; height:90px; background:#111; display:flex; align-items:center; justify-content:center; margin-bottom:6px; border:1px solid var(--border); cursor:pointer; }
+.play-ic { font-size:30px; color:rgba(255,255,255,.85); }
+.tbox-cat { font-size:9px; background:var(--black); color:#fff; padding:1px 6px; letter-spacing:.1em; text-transform:uppercase; display:inline-block; margin-bottom:4px; }
+.tbox-head { font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; font-weight:bold; line-height:1.4; }
+.pg-num { position:absolute; bottom:6px; right:8px; font-size:20px; font-weight:900; color:var(--red); opacity:.65; font-family:'Libre Baskerville',serif; }
+.new-pill { display:inline-flex; align-items:center; gap:3px; background:var(--live); color:#fff; font-size:9px; padding:2px 6px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; animation:pulse 1.5s infinite; }
+
+/* ════ SECTION LABEL ════ */
+.sec-label { font-size:9px; letter-spacing:.28em; text-transform:uppercase; color:var(--grey); padding-bottom:4px; border-bottom:1px solid var(--border); margin:10px 0 8px; }
+
+/* ════ MAIN HERO ════ */
+.main-grid { display:grid; grid-template-columns:1fr 290px; gap:0; border-bottom:2px solid var(--black); }
+.main-story { border-right:1px solid var(--border); padding:0 14px 12px 0; cursor:pointer; transition:background .2s; }
+.main-story:hover .main-head { color:var(--red); }
+.main-head { font-family:'Tiro Devanagari Sanskrit',serif; font-size:clamp(1.4rem,3vw,2.1rem); line-height:1.25; transition:color .15s; margin:6px 0; }
+.main-sub { font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; color:var(--grey); font-style:italic; border-top:1px solid var(--border); padding-top:6px; margin-bottom:8px; }
+.hero-img { width:100%; max-height:240px; object-fit:cover; border:1px solid var(--border); margin-bottom:10px; display:block; }
+.hero-vid { width:100%; max-height:220px; border:1px solid var(--border); margin-bottom:10px; display:block; }
+.main-body { font-size:12.5px; column-count:2; column-gap:18px; column-rule:1px solid var(--border); }
+.byline { font-size:10px; color:var(--grey); font-style:italic; margin:4px 0; }
+.byline em { color:var(--red); font-style:normal; font-weight:bold; }
+
+/* ════ SIDEBAR ════ */
+.sidebar { padding:0 0 12px 14px; }
+.sb-story { padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+.sb-story:last-child { border-bottom:none; }
+.sb-story:hover .sb-head { color:var(--red); }
+.sb-img { width:100%; height:65px; object-fit:cover; margin-bottom:5px; border:1px solid var(--border); display:block; }
+.sb-cat { font-size:9px; background:var(--red); color:#fff; padding:1px 6px; letter-spacing:.08em; text-transform:uppercase; display:inline-block; margin-bottom:3px; }
+.sb-head { font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; font-weight:bold; line-height:1.4; transition:color .15s; }
+.sb-meta { font-size:10px; color:var(--grey); margin-top:2px; }
+
+/* ════ NEWS GRID ════ */
+.news-sec { padding:12px 0 0; }
+.sec-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.sec-head h2 { font-family:'Tiro Devanagari Sanskrit',serif; font-size:15px; background:var(--black); color:#fff; padding:3px 12px; white-space:nowrap; }
+.sec-head::after { content:''; flex:1; height:2px; background:var(--black); }
+.news-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:0; border:1px solid var(--border); border-right:none; border-bottom:none; margin-bottom:20px; }
+.news-card { border-right:1px solid var(--border); border-bottom:1px solid var(--border); padding:10px 12px; cursor:pointer; transition:background .15s; overflow:hidden; position:relative; }
+.news-card:hover { background:rgba(192,20,28,.03); }
+.news-card.flash-new { animation:flashBg 1s ease 3; }
+.card-img { width:100%; height:130px; object-fit:cover; margin-bottom:7px; border:1px solid var(--border); display:block; }
+.card-vid { width:100%; height:130px; margin-bottom:7px; border:1px solid var(--border); display:block; background:#000; }
+.n-cat { font-size:9px; background:var(--green); color:#fff; padding:1px 6px; letter-spacing:.08em; text-transform:uppercase; display:inline-block; margin-bottom:5px; }
+.n-head { font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; font-weight:bold; line-height:1.45; margin-bottom:5px; }
+.news-card p { font-size:11.5px; color:var(--grey); font-style:italic; margin-bottom:5px; line-height:1.5; }
+.n-meta { font-size:10px; color:var(--border); }
+
+/* ════ FILTER BAR ════ */
+.filter-bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center; }
+.filter-bar label { font-size:10px; color:var(--grey); letter-spacing:.1em; text-transform:uppercase; }
+.fbtn { border:1px solid var(--border); background:transparent; color:var(--grey); padding:3px 10px; font-size:11px; cursor:pointer; font-family:'Tiro Devanagari Sanskrit',serif; transition:all .15s; }
+.fbtn:hover,.fbtn.active { background:var(--black); color:#fff; border-color:var(--black); }
+
+/* ════ SUB BOX ════ */
+.sub-box { border:2px solid var(--black); padding:14px; margin:16px 0; background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sub-box h3 { grid-column:1/-1; font-family:'Tiro Devanagari Sanskrit',serif; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:2px; }
+.sub-rate { font-size:11.5px; border-bottom:1px solid var(--border); padding:4px 0; }
+.sub-rate b { color:var(--red); }
+.sub-contact { grid-column:1/-1; font-size:11px; color:var(--grey); border-top:1px solid var(--border); padding-top:8px; }
+.sub-contact a { color:var(--red); }
+
+/* ════ MODALS ════ */
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:400; align-items:center; justify-content:center; padding:12px; }
+.overlay.open { display:flex; }
+.modal { background:var(--paper); border:3px double var(--black); width:660px; max-width:100%; max-height:92vh; overflow-y:auto; animation:fadeUp .22s ease; }
+.modal-head { background:var(--black); color:#fff; padding:11px 16px; display:flex; justify-content:space-between; align-items:center; font-family:'Tiro Devanagari Sanskrit',serif; font-size:14px; position:sticky; top:0; z-index:2; }
+.modal-head .mh-close { background:none; border:none; color:#fff; font-size:24px; cursor:pointer; line-height:1; padding:0 4px; transition:color .15s; }
+.modal-head .mh-close:hover { color:var(--red); }
+.modal-body { padding:18px; }
+.fg { margin-bottom:14px; }
+.fg label { display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); margin-bottom:5px; font-family:'Libre Baskerville',serif; }
+.fg input,.fg textarea,.fg select { width:100%; border:1px solid var(--border); background:#fff; padding:8px 10px; font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; color:var(--black); outline:none; transition:border-color .15s; }
+.fg input:focus,.fg textarea:focus,.fg select:focus { border-color:var(--red); }
+.fg textarea { height:100px; resize:vertical; }
+.fg-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* Upload Zone */
+.upload-zone { border:2px dashed var(--border); background:#fff; padding:22px 16px; text-align:center; cursor:pointer; transition:all .2s; position:relative; border-radius:2px; }
+.upload-zone:hover,.upload-zone.dz-over { border-color:var(--red); background:rgba(192,20,28,.04); }
+.upload-zone input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.uz-emoji { font-size:32px; display:block; margin-bottom:6px; }
+.uz-title { font-family:'Libre Baskerville',serif; font-size:12px; color:var(--ink); margin-bottom:3px; font-weight:700; }
+.uz-hint { font-size:10px; color:var(--grey); }
+
+/* Progress */
+.prog-wrap { height:5px; background:#e8e0d0; margin-top:7px; display:none; border-radius:3px; overflow:hidden; }
+.prog-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--green),#4caf50); transition:width .2s; }
+
+/* Media Preview */
+.prev-wrap { margin-top:10px; display:none; position:relative; }
+.prev-wrap img { max-width:100%; max-height:180px; border:1px solid var(--border); display:block; }
+.prev-wrap video { max-width:100%; max-height:180px; border:1px solid var(--border); display:block; }
+.prev-info { font-size:10px; color:var(--grey); margin-top:4px; display:flex; justify-content:space-between; align-items:center; }
+.rm-btn { background:var(--red); color:#fff; border:none; padding:2px 8px; cursor:pointer; font-size:11px; border-radius:2px; }
+.rm-btn:hover { background:var(--darkred); }
+
+/* Btn row */
+.btn-row { display:flex; gap:8px; justify-content:flex-end; padding-top:12px; border-top:1px solid var(--border); }
+.btn { border:none; cursor:pointer; font-family:'Libre Baskerville',serif; font-size:11px; padding:9px 22px; letter-spacing:.1em; text-transform:uppercase; transition:all .15s; }
+.btn-publish { background:var(--red); color:#fff; display:flex; align-items:center; gap:7px; font-weight:700; }
+.btn-publish:hover { background:var(--darkred); }
+.btn-publish:disabled { background:#aaa; cursor:not-allowed; }
+.btn-cancel { background:#ddd; color:var(--grey); }
+.btn-cancel:hover { background:#ccc; }
+
+/* Article modal */
+.art-modal .modal { width:760px; }
+.art-head { font-family:'Tiro Devanagari Sanskrit',serif; font-size:22px; line-height:1.3; margin-bottom:8px; }
+.art-sub-line { font-size:12px; color:var(--grey); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:6px 0; margin-bottom:12px; font-style:italic; }
+.art-media { margin-bottom:14px; }
+.art-media img { width:100%; max-height:360px; object-fit:cover; border:1px solid var(--border); }
+.art-media video { width:100%; max-height:340px; border:1px solid var(--border); }
+.art-body { font-size:14px; line-height:1.9; color:var(--ink); }
+
+/* Toast */
+.toast { position:fixed; bottom:24px; right:24px; background:var(--green); color:#fff; padding:12px 20px; font-family:'Tiro Devanagari Sanskrit',serif; font-size:13px; z-index:999; opacity:0; transform:translateY(20px); transition:all .3s; pointer-events:none; border-left:5px solid #0c3a1a; min-width:260px; box-shadow:0 4px 16px rgba(0,0,0,.3); }
+.toast.show { opacity:1; transform:translateY(0); }
+.toast.error { background:#b00; border-left-color:#400; }
+
+/* Footer */
+footer { background:var(--black); color:#777; padding:16px 16px; margin-top:24px; border-top:4px solid var(--red); }
+.footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.f-logo { font-family:'Tiro Devanagari Sanskrit',serif; color:#fff; font-size:20px; }
+.f-sub-txt { font-size:10px; color:#555; margin-top:3px; letter-spacing:.05em; }
+footer h4 { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#aaa; margin-bottom:8px; border-bottom:1px solid #2a2a2a; padding-bottom:4px; }
+footer p,footer li { font-size:11px; line-height:1.9; }
+footer ul { list-style:none; }
+footer a { color:#ffd700; text-decoration:none; }
+.footer-bottom { max-width:1200px; margin:12px auto 0; border-top:1px solid #222; padding-top:8px; font-size:10px; color:#444; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+
+/* Responsive */
+@media(max-width:740px) {
+  .main-grid { grid-template-columns:1fr; }
+  .sidebar { padding:12px 0 0; border-top:1px solid var(--border); }
+  .main-story { border-right:none; padding-right:0; }
+  .main-body { column-count:1; }
+  .teaser-row { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; }
+  .fg-row { grid-template-columns:1fr; }
+  .sub-box { grid-template-columns:1fr; }
+  .masthead-top { font-size:9px; gap:6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <span class="rni">RNI NO.: DELSAN/2013/53031</span>
+  <span><span class="live-dot"></span>LIVE &nbsp;|&nbsp; <a href="http://www.sajalsandesh.com" target="_blank">www.sajalsandesh.com</a></span>
+  <span id="live-clock">—</span>
+</div>
+
+<!-- BREAKING NEWS TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">⚡ ब्रेकिंग</div>
+  <div class="ticker-track">
+    <div class="ticker-inner" id="ticker-inner">
+      <span>सजल सन्देश में आपका स्वागत है</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead-wrap">
+  <div class="masthead-top">
+    <div style="font-family:'Tiro Devanagari Sanskrit',serif;font-size:10px;">अद्वितीयं संस्कृत-साप्ताहिक-समाचार-पत्रम्</div>
+    <div class="m-tagline">सजल-सन्देश:</div>
+    <div class="m-right">C-138A पाण्डव नगरम् नवदेहली-110092<br>Ph: 011-22487142 | Mob: 09911331687</div>
+  </div>
+  <div class="masthead-title">
+    <span class="title-deva">सजल सन्देश:</span>
+    <span class="title-roman">SAJAL&nbsp;&nbsp;SANDESH</span>
+    <div class="title-web">www.sajalsandesh.com &nbsp;·&nbsp; sajalsandesh@gmail.com &nbsp;·&nbsp; Ph: 011-22487142</div>
+  </div>
+  <div class="edition-bar">
+    <span><b>सम्पुटः</b> 04 <span class="pipe">|</span> <b>सञ्चिका</b> <span id="issue-num">35</span></span>
+    <span class="pipe">|</span>
+    <span id="today-date"></span>
+    <span class="pipe">|</span>
+    <span>नवदेहली <span class="pipe">|</span> पृष्ठम् 16 <span class="pipe">|</span> <span class="price">मूल्यम्: ₹5.00</span></span>
+    <span class="pipe">|</span>
+    <span class="refresh-stamp">⟳ अन्तिम अद्यतनम्: <strong id="last-time">—</strong></span>
+  </div>
+</div>
+
+<!-- ★★★ PUBLISH BANNER ★★★ -->
+<div class="pub-banner">
+  <div class="pub-banner-txt">
+    <strong>📰 तत्काल समाचारः प्रकाशयतु — Publish News Instantly</strong>
+    <small>📷 छायाचित्र &amp; 🎥 वीडियो सहितं मुख्यपृष्ठे तत्काल प्रकाशयतु | Publish with Photo &amp; Video — goes LIVE on front page instantly</small>
+  </div>
+  <button class="pub-now-btn" id="pub-now-btn" onclick="openPublishModal()">
+    <span class="cam">📸</span>
+    <span>अभी प्रकाशित करें<br><small style="font-size:10px;letter-spacing:.05em;">PUBLISH NOW</small></span>
+    <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-strip">
+  <button class="nav-btn active" onclick="filterCat('all',this)">सर्वम्</button>
+  <button class="nav-btn" onclick="filterCat('राजनीति',this)">राजनीति</button>
+  <button class="nav-btn" onclick="filterCat('संस्कृति',this)">संस्कृति</button>
+  <button class="nav-btn" onclick="filterCat('धर्म',this)">धर्म</button>
+  <button class="nav-btn" onclick="filterCat('शिक्षा',this)">शिक्षा</button>
+  <button class="nav-btn" onclick="filterCat('विज्ञान',this)">विज्ञान</button>
+  <button class="nav-btn" onclick="filterCat('क्रीडा',this)">क्रीडा</button>
+  <button class="nav-btn" onclick="filterCat('अर्थ',this)">अर्थ</button>
+  <div class="nav-right">
+    <button class="rf-btn" id="rf-btn" onclick="doRefresh()">
+      <span class="rf-icon" id="rf-icon">⟳</span> नवीनीकरण
+    </button>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page">
+
+  <!-- TOP TEASER BOXES -->
+  <div class="teaser-row" id="teaser-row"></div>
+
+  <!-- HERO + SIDEBAR -->
+  <div class="sec-label">मुख्यसमाचाराः — Featured Stories</div>
+  <div class="main-grid">
+    <div id="hero-el"></div>
+    <div class="sidebar" id="sidebar-el"></div>
+  </div>
+
+  <!-- ALL NEWS -->
+  <div class="news-sec">
+    <div class="sec-head"><h2 id="grid-title">सर्वसमाचाराः</h2></div>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="news-grid" id="news-grid"></div>
+  </div>
+
+  <!-- SUBSCRIPTION -->
+  <div class="sub-box">
+    <h3>सजलसन्देशस्य सदस्यता — Annual Subscription</h3>
+    <div class="sub-rate">द्विवार्षिकम् (Two Yearly) — <b>₹ 500/-</b></div>
+    <div class="sub-rate">पञ्चवार्षिकम् (Five Yearly) — <b>₹ 1,250/-</b></div>
+    <div class="sub-rate">आजीवनम् (Lifetime) — <b>₹ 5,001/-</b></div>
+    <div class="sub-rate">चलभाषः — <b>09911331687 / 09810339693</b></div>
+    <div class="sub-contact">
+      सम्पादकः: पं. राकेशकुमारमिश्रः &nbsp;|&nbsp;
+      Email: <a href="mailto:sajalsandesh@gmail.com">sajalsandesh@gmail.com</a> &nbsp;|&nbsp;
+      <a href="http://www.sajalsandesh.com" target="_blank">www.sajalsandesh.com</a>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">सजल सन्देश:</div>
+      <div class="f-sub-txt">अद्वितीयं संस्कृत-साप्ताहिक-समाचार-पत्रम्</div>
+      <p style="margin-top:8px;">India's premier Sanskrit weekly newspaper dedicated to spreading Sanskrit language and culture.</p>
+    </div>
+    <div>
+      <h4>सम्पर्कः — Contact</h4>
+      <ul>
+        <li>C-138A, पाण्डव नगरम्, नवदेहली-110092</li>
+        <li>Ph: 011-22487142</li>
+        <li>Mob: 09911331687 / 09810339693</li>
+        <li><a href="mailto:sajalsandesh@gmail.com">sajalsandesh@gmail.com</a></li>
+        <li><a href="http://www.sajalsandesh.com" target="_blank">www.sajalsandesh.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>प्रकाशन विवरण</h4>
+      <ul>
+        <li>RNI No.: DELSAN/2013/53031</li>
+        <li>Postal Reg.: DL(E)20/5442/14-16</li>
+        <li>प्रकाशन: मंगलवार / बुधवार</li>
+        <li>सम्पादकः — पं. राकेशकुमारमिश्रः</li>
+        <li>मुद्रण: न्यू पब्लिक प्रेस, बल्लीमारान, दिल्ली</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© सजल सन्देश — सर्वाधिकारसुरक्षितम् | All Rights Reserved</span>
+    <span>सर्वे विवादाः दिल्लीन्यायक्षेत्राधीनाः</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+  PUBLISH MODAL
+══════════════════════════════════════════ -->
+<div class="overlay" id="pub-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span>📰 नवीनसमाचारः प्रकाशयतु — Publish Live News</span>
+      <button class="mh-close" onclick="closePublishModal()">×</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Headline -->
+      <div class="fg">
+        <label>शीर्षकम् (Headline) *</label>
+        <input id="f-title" type="text" placeholder="समाचारस्य मुख्यशीर्षकम्…" maxlength="200">
+      </div>
+
+      <!-- Sub-headline -->
+      <div class="fg">
+        <label>उपशीर्षकम् (Sub-headline)</label>
+        <input id="f-sub" type="text" placeholder="संक्षिप्तं द्वितीयशीर्षकम्…" maxlength="200">
+      </div>
+
+      <!-- Body -->
+      <div class="fg">
+        <label>समाचारविवरणम् (News Body) *</label>
+        <textarea id="f-body" placeholder="समाचारस्य पूर्णविवरणम् अत्र लिखतु…"></textarea>
+      </div>
+
+      <!-- PHOTO UPLOAD -->
+      <div class="fg">
+        <label>📷 छायाचित्रम् (Photo) — JPG · PNG · GIF · WebP (max 10 MB)</label>
+        <div class="upload-zone" id="photo-zone"
+          ondragover="dzOver(event,'photo-zone')"
+          ondragleave="dzOut('photo-zone')"
+          ondrop="dzDrop(event,'photo')">
+          <input type="file" id="photo-file" accept="image/*" onchange="handlePhotoFile(this.files[0])">
+          <span class="uz-emoji">🖼️</span>
+          <div class="uz-title">Click to choose photo — or drag &amp; drop here</div>
+          <div class="uz-hint">Supports JPG, PNG, GIF, WebP · Max size 10 MB</div>
+        </div>
+        <div class="prog-wrap" id="photo-prog"><div class="prog-fill" id="photo-fill"></div></div>
+        <div class="prev-wrap" id="photo-prev">
+          <img id="photo-prev-img" src="" alt="preview">
+          <div class="prev-info">
+            <span id="photo-prev-name" style="color:var(--green);">✓ Photo ready</span>
+            <button class="rm-btn" onclick="clearPhoto()">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO UPLOAD -->
+      <div class="fg">
+        <label>🎥 वीडियो (Video) — MP4 · WebM · MOV (max 50 MB)</label>
+        <div class="upload-zone" id="video-zone"
+          ondragover="dzOver(event,'video-zone')"
+          ondragleave="dzOut('video-zone')"
+          ondrop="dzDrop(event,'video')">
+          <input type="file" id="video-file" accept="video/*" onchange="handleVideoFile(this.files[0])">
+          <span class="uz-emoji">📹</span>
+          <div class="uz-title">Click to choose video — or drag &amp; drop here</div>
+          <div class="uz-hint">Supports MP4, WebM, MOV · Max size 50 MB</div>
+        </div>
+        <div class="prog-wrap" id="video-prog"><div class="prog-fill" id="video-fill"></div></div>
+        <div class="prev-wrap" id="video-prev">
+          <video id="video-prev-el" controls></video>
+          <div class="prev-info">
+            <span id="video-prev-name" style="color:var(--green);">✓ Video ready</span>
+            <button class="rm-btn" onclick="clearVideo()">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row: category + reporter -->
+      <div class="fg-row">
+        <div class="fg">
+          <label>विभागः (Category)</label>
+          <select id="f-cat">
+            <option value="राजनीति">राजनीति — Politics</option>
+            <option value="संस्कृति">संस्कृति — Culture</option>
+            <option value="धर्म">धर्म — Religion</option>
+            <option value="शिक्षा">शिक्षा — Education</option>
+            <option value="विज्ञान">विज्ञान — Science</option>
+            <option value="क्रीडा">क्रीडा — Sports</option>
+            <option value="अर्थ">अर्थ — Economy</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>संवाददाता (Reporter)</label>
+          <input id="f-reporter" type="text" placeholder="सजल सन्देश संवाददाता">
+        </div>
+      </div>
+
+      <!-- Row: location + feature -->
+      <div class="fg-row">
+        <div class="fg">
+          <label>स्थानम् (Location)</label>
+          <input id="f-loc" type="text" placeholder="नवदेहली">
+        </div>
+        <div class="fg">
+          <label>मुख्यपृष्ठे? (Feature on Front Page)</label>
+          <select id="f-feat">
+            <option value="yes">आम् — Yes, Feature Story</option>
+            <option value="no">न — No, Regular News</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-cancel" onclick="closePublishModal()">रद्द / Cancel</button>
+        <button class="btn btn-publish" id="pub-submit" onclick="submitPublish()">
+          <span>⚡</span> तत्काल प्रकाशयतु — PUBLISH LIVE NOW
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  ARTICLE READ MODAL
+══════════════════════════════════════════ -->
+<div class="overlay art-modal" id="art-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="art-cat-label"></span>
+      <button class="mh-close" onclick="closeArticle()">×</button>
+    </div>
+    <div class="modal-body" style="padding:22px;">
+      <div class="art-head" id="art-head"></div>
+      <div class="art-sub-line" id="art-sub-line"></div>
+      <div class="art-media" id="art-media"></div>
+      <div class="art-body" id="art-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+  JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ─── STORAGE ─── */
+const STORE_KEY = 'sajalsandesh_v4';
+function persist(data) { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e) {} }
+function recall() { try { const d = localStorage.getItem(STORE_KEY); return d ? JSON.parse(d) : null; } catch(e) { return null; } }
+
+/* ─── DEFAULT DATA ─── */
+const SEED = [
+  { id:1001, cat:'विज्ञान', feat:true, isNew:false,
+    head:'भारतस्य नवीनः उपग्रहः सफलतया प्रक्षेपितः — इसरो संस्थायाः महत्त्वपूर्णः उपलब्धिः',
+    sub:'संचारक्षेत्रे नवीनाः संभावनाः उद्घाटिताः, देशस्य अन्तरिक्षकार्यक्रमे नवीनः अध्यायः',
+    body:'नवदेहली। इसरो संस्थया निर्मितः नवीनः संचारोपग्रहः आज सफलतया अन्तरिक्षे प्रक्षेपितः। श्रीहरिकोटास्थात् सतीश धवन अन्तरिक्षकेन्द्रात् एषः प्रक्षेपणः अभवत्। अयं उपग्रहः देशस्य दूरसंचारव्यवस्थायाः सुदृढीकरणे महत्त्वपूर्णां भूमिकां निर्वहिष्यति। इसरो-संस्थायाः अध्यक्षः अवदत् यत् एषः प्रक्षेपणः भारतस्य अन्तरिक्षकार्यक्रमस्य महत्त्वपूर्णः पदक्षेपः अस्ति। एतेन भारतम् अन्तरिक्षप्रौद्योगिकीक्षेत्रे विश्वस्य अग्रणीदेशेषु स्थापितं भविष्यति।',
+    author:'सजल सन्देश संवाददाता', loc:'नवदेहली', date:'२०२५-०२-२६', photo:null, video:null },
+  { id:1002, cat:'संस्कृति', feat:true, isNew:false,
+    head:'काशीनगरे त्रिदिवसीयः संस्कृतमहोत्सवः आरब्धः — सहस्राधिकाः विद्वांसः समागताः',
+    sub:'देशविदेशेभ्यः विद्वांसः समागताः, राज्यपालेन उद्घाटनम्',
+    body:'वाराणसी। काशीनगरे त्रिदिवसीयः संस्कृतसाहित्यमहोत्सवः आरब्धः। देशविदेशेभ्यः सहस्राधिकाः विद्वांसः विद्यार्थिनः च समागताः। महोत्सवस्य उद्घाटनं राज्यपालेन कृतम्। संस्कृतभाषायाः प्रचाराय प्रसाराय च एषः महोत्सवः अतीव महत्त्वपूर्णः अस्ति। महोत्सवे विभिन्नाः कवयः विद्वांसः च काव्यपाठं कुर्वन्ति।',
+    author:'सजल सन्देश संवाददाता', loc:'वाराणसी', date:'२०२५-०२-२५', photo:null, video:null },
+  { id:1003, cat:'संस्कृति', feat:true, isNew:false,
+    head:'"सजलसन्देश:" संस्कृतभाषायाः प्रचारप्रसाराय अनुरोधः',
+    sub:'आधुनिकानां प्रगतिशीलविचारणाम् एकमात्रं साप्ताहिकं संस्कृत-समाचारपत्रम्',
+    body:'सजल सन्देश भवतां सर्वेषां सहयोगं प्रार्थयते। एतत् समाचारपत्रं जनेषु संस्कृतभाषां प्रसारयितुं प्रयत्नं करोति तथा च संस्कृतभाषामाध्यमेन जनानां विचारान् सिद्धान्तान् च सर्वकारं प्रति प्रापयति। भवन्तः सहयोगं कुर्वन्तु एवं "सजलसन्देश" इत्यस्य सदस्याः भवन्तु।',
+    author:'सम्पादकः', loc:'नवदेहली', date:'२०२५-०२-२४', photo:null, video:null },
+  { id:1004, cat:'शिक्षा', feat:false, isNew:false,
+    head:'नालन्दाविश्वविद्यालये संस्कृते कृत्रिमबुद्धिमत्ताविषयकः नवीनः पाठ्यक्रमः',
+    sub:'', body:'नालन्दाविश्वविद्यालयेन संस्कृतभाषायां कृत्रिमबुद्धिमत्ताविषयकः नवीनः पाठ्यक्रमः प्रारब्धः। विश्वविद्यालयस्य कुलपतिः अवदत् यत् एषः पाठ्यक्रमः प्राचीनज्ञानस्य आधुनिकप्रयोगस्य श्रेष्ठः नमूना अस्ति।',
+    author:'सजल सन्देश संवाददाता', loc:'नालन्दा', date:'२०२५-०२-२३', photo:null, video:null },
+  { id:1005, cat:'राजनीति', feat:false, isNew:false,
+    head:'संसदि संस्कृतभाषाविधेयकं पारितम् — शिक्षणक्षेत्रे व्यापकः प्रभावः',
+    sub:'', body:'नवदेहली। भारतस्य संसदि संस्कृतभाषायाः संरक्षणाय प्रसाराय च नवीनं विधेयकं पारितम् अस्ति। इदं विधेयकं देशस्य सर्वासु शालासु संस्कृतं पाठ्यविषयत्वेन स्थापयिष्यति।',
+    author:'सजल सन्देश संवाददाता', loc:'नवदेहली', date:'२०२५-०२-२२', photo:null, video:null },
+  { id:1006, cat:'धर्म', feat:false, isNew:false,
+    head:'केदारनाथयात्रायाः द्वारम् उद्घाटितम् — लक्षाधिकाः यात्रिकाः प्रतीक्ष्यन्ते',
+    sub:'', body:'केदारनाथ। ग्रीष्मर्तौ केदारनाथस्य पवित्रद्वारम् उद्घाटितम्। लक्षाधिकाः यात्रिकाः दर्शनाय आगमिष्यन्ति इति अनुमानम् अस्ति। यात्रापथः सुदृढः कृतः। स्थानीयपुरोहितसमाजेन स्वागतं कृतम्।',
+    author:'सजल सन्देश संवाददाता', loc:'केदारनाथ', date:'२०२५-०२-२१', photo:null, video:null },
+  { id:1007, cat:'क्रीडा', feat:false, isNew:false,
+    head:'अन्तर्राष्ट्रियक्रिकेटस्पर्धायां भारतस्य शानदारः विजयः',
+    sub:'', body:'मुम्बई। अन्तर्राष्ट्रियक्रिकेटस्पर्धायां भारतीयदलम् विजयं प्राप्तवान्। दलाध्यक्षेण शतरनं कृत्वा सर्वेषां मनाँसि जितानि। भारतस्य क्रीडाप्रेमिणः अतीव प्रसन्नाः अभवन्।',
+    author:'सजल सन्देश संवाददाता', loc:'मुम्बई', date:'२०२५-०२-२०', photo:null, video:null },
+  { id:1008, cat:'अर्थ', feat:false, isNew:false,
+    head:'भारतस्य आर्थिकविकासदरः ७.६% — विश्वे सर्वोच्चः',
+    sub:'', body:'नवदेहली। भारतस्य आर्थिकविकासदरः ७.६% इति निर्धारितः। विश्वस्य सर्वेषु प्रमुखेषु अर्थव्यवस्थासु भारतस्य विकासदरः सर्वोच्चः। वित्तमन्त्रालयेन एषः वार्षिकप्रतिवेदनः प्रस्तुतः।',
+    author:'सजल सन्देश संवाददाता', loc:'नवदेहली', date:'२०२५-०२-१९', photo:null, video:null }
+];
+
+let stories = recall() || JSON.parse(JSON.stringify(SEED));
+let activeCat = 'all';
+let photoDataURL = null;
+let videoObjectURL = null;
+
+/* ─── CLOCK ─── */
+const DAYS_SA = ['रविवासरः','सोमवासरः','मंगलवासरः','बुधवासरः','गुरुवासरः','शुक्रवासरः','शनिवासरः'];
+const MONS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fmtDate() { const d = new Date(); return `${DAYS_SA[d.getDay()]}, ${d.getDate()} ${MONS_EN[d.getMonth()]} ${d.getFullYear()}`; }
+function fmtTime() { const d = new Date(); return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':'); }
+function fmtDevanagariDate() {
+  const d = new Date();
+  const mons = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+  const nums = '०१२३४५६७८९';
+  const toD = n => String(n).split('').map(c => nums[+c]||c).join('');
+  return `${toD(d.getDate())} ${mons[d.getMonth()]} ${toD(d.getFullYear())}`;
+}
+function fmtStoreDate() {
+  const d = new Date();
+  const mn = ['०१','०२','०३','०४','०५','०६','०७','०८','०९','१०','११','१२'];
+  const nums = '०१२३४५६७८९';
+  const toD = n => String(n).split('').map(c => nums[+c]||c).join('');
+  return `${toD(d.getFullYear())}-${mn[d.getMonth()]}-${toD(d.getDate())}`;
+}
+
+document.getElementById('today-date').textContent = fmtDate();
+setInterval(() => {
+  document.getElementById('live-clock').textContent = fmtDate() + '  |  ' + fmtTime();
+}, 1000);
+
+function stampRefresh() {
+  document.getElementById('last-time').textContent = fmtTime();
+}
+
+/* ─── TICKER ─── */
+function buildTicker() {
+  const items = stories.slice(0, 8).map(s => `<span><b>✦</b> ${s.head}</span>`).join('');
+  document.getElementById('ticker-inner').innerHTML = items + items;
+}
+
+/* ─── TEASERS ─── */
+function buildTeasers() {
+  const featured = stories.filter(s => s.feat).slice(0, 3);
+  document.getElementById('teaser-row').innerHTML = featured.map((s, i) => {
+    let media = '';
+    if (s.photo) media = `<img class="tbox-thumb" src="${s.photo}" alt="">`;
+    else if (s.video) media = `<div class="tbox-vid" onclick="event.stopPropagation();openArticle(${s.id})"><span class="play-ic">▶</span></div>`;
+    const newPill = s.isNew ? `<div class="new-pill">🔴 LIVE · NEW</div>` : '';
+    return `<div class="teaser-box" onclick="openArticle(${s.id})">
+      ${newPill}${media}
+      <span class="tbox-cat">${s.cat}</span>
+      <div class="tbox-head">${s.head}</div>
+      <div class="pg-num">${i * 3 + 3}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── HERO ─── */
+function buildHero() {
+  const featured = stories.filter(s => s.feat);
+  const main = featured[0];
+  const subs = featured.slice(1, 4);
+  if (!main) { document.getElementById('hero-el').innerHTML = ''; return; }
+
+  let heroMedia = '';
+  if (main.photo) heroMedia = `<img class="hero-img" src="${main.photo}" alt="">`;
+  else if (main.video) heroMedia = `<video class="hero-vid" src="${main.video}" controls></video>`;
+
+  const heroEl = document.getElementById('hero-el');
+  heroEl.className = 'main-story';
+  heroEl.onclick = () => openArticle(main.id);
+  heroEl.innerHTML = `
+    <div class="byline"><em>${main.cat}</em> &nbsp; ${main.loc} &nbsp;|&nbsp; ${main.date}${main.isNew ? ' &nbsp; <em style="color:var(--live)">🔴 LIVE</em>' : ''}</div>
+    <h1 class="main-head">${main.head}</h1>
+    <div class="main-sub">${main.sub || ''}</div>
+    ${heroMedia}
+    <div class="main-body">${main.body}&nbsp;&nbsp;${main.body}</div>
+    <div class="byline" style="margin-top:8px;">— ${main.author}</div>`;
+
+  document.getElementById('sidebar-el').innerHTML = subs.map(s => {
+    const thumb = s.photo ? `<img class="sb-img" src="${s.photo}" alt="">` : '';
+    return `<div class="sb-story" onclick="openArticle(${s.id})">
+      ${thumb}
+      <span class="sb-cat">${s.cat}</span>
+      <div class="sb-head">${s.head}</div>
+      <div class="sb-meta">${s.author} · ${s.loc}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── GRID ─── */
+function buildGrid() {
+  const list = activeCat === 'all' ? stories : stories.filter(s => s.cat === activeCat);
+  const title = activeCat === 'all' ? 'सर्वसमाचाराः' : activeCat + ' — समाचाराः';
+  document.getElementById('grid-title').textContent = title;
+  if (!list.length) {
+    document.getElementById('news-grid').innerHTML = '<p style="padding:18px;color:var(--grey);font-style:italic;">कोऽपि समाचारः नास्ति।</p>';
+    return;
+  }
+  document.getElementById('news-grid').innerHTML = list.map(s => {
+    let cm = '';
+    if (s.photo) cm = `<img class="card-img" src="${s.photo}" alt="">`;
+    else if (s.video) cm = `<video class="card-vid" src="${s.video}" controls></video>`;
+    const newBadge = s.isNew ? `<div class="new-pill" style="margin-bottom:6px;">🔴 LIVE · NEW</div>` : '';
+    return `<div class="news-card${s.isNew ? ' flash-new' : ''}" id="card-${s.id}" onclick="openArticle(${s.id})">
+      ${newBadge}${cm}
+      <span class="n-cat">${s.cat}</span>
+      <div class="n-head">${s.head}</div>
+      <p>${s.sub || s.body.substring(0, 90) + '…'}</p>
+      <div class="n-meta">✍ ${s.author} &nbsp;·&nbsp; ${s.loc} &nbsp;·&nbsp; ${s.date}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── FILTERS ─── */
+const CATS = ['all','राजनीति','संस्कृति','धर्म','शिक्षा','विज्ञान','क्रीडा','अर्थ'];
+function buildFilters() {
+  document.getElementById('filter-bar').innerHTML =
+    '<label>श्रेणी:</label>' +
+    CATS.map(c => `<button class="fbtn${activeCat === c ? ' active' : ''}" onclick="filterCat('${c}',this)">${c === 'all' ? 'सर्वम्' : c}</button>`).join('');
+}
+function filterCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', CATS[i] === cat));
+  buildFilters(); buildGrid();
+}
+
+/* ─── RENDER ALL ─── */
+function renderAll() { buildTicker(); buildTeasers(); buildHero(); buildFilters(); buildGrid(); }
+
+/* ─── REFRESH ─── */
+function doRefresh() {
+  const btn = document.getElementById('rf-btn');
+  const icon = document.getElementById('rf-icon');
+  btn.classList.add('spinning');
+  setTimeout(() => {
+    const saved = recall();
+    if (saved) stories = saved;
+    renderAll(); stampRefresh();
+    btn.classList.remove('spinning');
+    showToast('✅ पृष्ठं नवीनीकृतम् — Page refreshed!');
+  }, 600);
+}
+// Auto refresh every 30 seconds
+setInterval(() => {
+  const saved = recall();
+  if (saved && JSON.stringify(saved) !== JSON.stringify(stories)) {
+    stories = saved; renderAll(); stampRefresh();
+  }
+}, 30000);
+
+/* ─── PUBLISH MODAL ─── */
+function openPublishModal() { document.getElementById('pub-modal').classList.add('open'); }
+function closePublishModal() { document.getElementById('pub-modal').classList.remove('open'); }
+document.getElementById('pub-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('pub-modal')) closePublishModal();
+});
+
+/* ─── DRAG & DROP ─── */
+function dzOver(e, id) { e.preventDefault(); document.getElementById(id).classList.add('dz-over'); }
+function dzOut(id) { document.getElementById(id).classList.remove('dz-over'); }
+function dzDrop(e, type) {
+  e.preventDefault();
+  dzOut(type === 'photo' ? 'photo-zone' : 'video-zone');
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  if (type === 'photo') handlePhotoFile(file);
+  else handleVideoFile(file);
+}
+
+/* ─── PHOTO HANDLER ─── */
+function handlePhotoFile(file) {
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { showToast('❌ Photo must be under 10 MB', true); return; }
+  runProgress('photo-prog', 'photo-fill', () => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      photoDataURL = ev.target.result;
+      const img = document.getElementById('photo-prev-img');
+      img.src = photoDataURL;
+      document.getElementById('photo-prev-name').textContent = `✓ ${file.name} (${(file.size/1024).toFixed(0)} KB)`;
+      document.getElementById('photo-prev').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function clearPhoto() {
+  photoDataURL = null;
+  document.getElementById('photo-prev').style.display = 'none';
+  document.getElementById('photo-file').value = '';
+}
+
+/* ─── VIDEO HANDLER ─── */
+function handleVideoFile(file) {
+  if (!file) return;
+  if (file.size > 50 * 1024 * 1024) { showToast('❌ Video must be under 50 MB', true); return; }
+  runProgress('video-prog', 'video-fill', () => {
+    if (videoObjectURL) URL.revokeObjectURL(videoObjectURL);
+    videoObjectURL = URL.createObjectURL(file);
+    document.getElementById('video-prev-el').src = videoObjectURL;
+    document.getElementById('video-prev-name').textContent = `✓ ${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`;
+    document.getElementById('video-prev').style.display = 'block';
+  });
+}
+function clearVideo() {
+  if (videoObjectURL) URL.revokeObjectURL(videoObjectURL);
+  videoObjectURL = null;
+  document.getElementById('video-prev').style.display = 'none';
+  document.getElementById('video-file').value = '';
+}
+
+/* ─── PROGRESS BAR ANIMATION ─── */
+function runProgress(wrapId, fillId, onDone) {
+  const wrap = document.getElementById(wrapId);
+  const fill = document.getElementById(fillId);
+  wrap.style.display = 'block'; fill.style.width = '0%';
+  let w = 0;
+  const iv = setInterval(() => {
+    w += Math.random() * 18 + 5;
+    if (w >= 100) { w = 100; clearInterval(iv); setTimeout(() => { wrap.style.display = 'none'; onDone && onDone(); }, 300); }
+    fill.style.width = w + '%';
+  }, 60);
+}
+
+/* ─── PUBLISH SUBMIT ─── */
+function submitPublish() {
+  const title = document.getElementById('f-title').value.trim();
+  const body  = document.getElementById('f-body').value.trim();
+  if (!title) { showToast('❌ कृपया शीर्षकं लिखतु! Please enter a headline.', true); return; }
+
+  const btn = document.getElementById('pub-submit');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ प्रकाशयति… Publishing…';
+
+  setTimeout(() => {
+    const story = {
+      id: Date.now(),
+      cat:    document.getElementById('f-cat').value,
+      feat:   document.getElementById('f-feat').value === 'yes',
+      isNew:  true,
+      head:   title,
+      sub:    document.getElementById('f-sub').value.trim(),
+      body:   body || 'विस्तृतविवरणं शीघ्रमेव प्रकाशिष्यते।',
+      author: document.getElementById('f-reporter').value.trim() || 'सजल सन्देश संवाददाता',
+      loc:    document.getElementById('f-loc').value.trim() || 'नवदेहली',
+      date:   fmtStoreDate(),
+      photo:  photoDataURL || null,
+      video:  videoObjectURL || null
+    };
+
+    stories.unshift(story);
+    persist(stories);
+
+    // Reset form
+    ['f-title','f-sub','f-body','f-reporter','f-loc'].forEach(id => { document.getElementById(id).value = ''; });
+    clearPhoto(); clearVideo();
+    btn.disabled = false;
+    btn.innerHTML = '<span>⚡</span> तत्काल प्रकाशयतु — PUBLISH LIVE NOW';
+
+    closePublishModal();
+    renderAll();
+    stampRefresh();
+
+    showToast('✅ समाचारः तत्काल प्रकाशितः! News is now LIVE on the front page!');
+
+    // Scroll to top so user sees the new story
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Remove NEW label after 10 minutes
+    setTimeout(() => {
+      const s = stories.find(x => x.id === story.id);
+      if (s) { s.isNew = false; persist(stories); buildGrid(); buildTeasers(); }
+    }, 10 * 60 * 1000);
+  }, 800);
+}
+
+/* ─── ARTICLE VIEW ─── */
+function openArticle(id) {
+  const s = stories.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('art-cat-label').textContent = `${s.cat}  ·  ${s.loc}  ·  ${s.date}`;
+  document.getElementById('art-head').textContent = s.head;
+  document.getElementById('art-sub-line').textContent = (s.sub || s.author) + ' | ' + s.date;
+  let media = '';
+  if (s.photo) media = `<img src="${s.photo}" alt="">`;
+  else if (s.video) media = `<video src="${s.video}" controls></video>`;
+  document.getElementById('art-media').innerHTML = media;
+  document.getElementById('art-body').textContent = s.body;
+  document.getElementById('art-modal').classList.add('open');
+}
+function closeArticle() { document.getElementById('art-modal').classList.remove('open'); }
+document.getElementById('art-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('art-modal')) closeArticle();
+});
+
+/* ─── TOAST ─── */
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+/* ─── INIT ─── */
+renderAll();
+stampRefresh();
+
+</script>
+</body>
+</html>
